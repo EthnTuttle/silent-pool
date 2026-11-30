@@ -142,9 +142,11 @@ nix run github:EthnTuttle/silent-pool#lab -- reap
   for the lab's 56-byte limit. Run `export SPC_LAB_HOME=/some/short/dir` (a
   directory you own) before the commands in this guide; for `systemd-run`
   also add `-E SPC_LAB_HOME="$SPC_LAB_HOME"`.
-- **`... already exists; every run needs a new directory`**: a run directory
-  is never reused. This only happens with `-- --name <name>`; pick a new name
-  or leave it out.
+- **`... already exists; every run needs a new directory`**: a run directory is
+  never reused, and the default name is only unique to the second. It repeats
+  if you start two labs in the same second, on the same date and time a year
+  later, or in the hour clocks go back. Choose another name with
+  `-- --name <name>` or start again a second later.
 - **The UI asks for a token or rejects it**: paste the `token` value from the
   `operator.json` named in the banner. A token works for its own run only.
 - **`was not ready before the deadline`**: an occasional startup race. Start
