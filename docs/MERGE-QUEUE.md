@@ -521,7 +521,7 @@ are deliberately separate.
 
 | branch | base SHA | ready SHA | owned paths | merge notes | gate |
 |---|---|---|---|---|---|
-| `wp-rbitcoin-v0_10` | `3ce72cb` | pending | testnet5 node source/lock/pins, differential RPC + migration harness, DEPLOY upgrade text, UPSTREAM_DEPS, changelog fragment | no lab/AP5 pin movement; fresh datadirs only | old/new differential + rbitcoin/reorg/TP e2e + Ark/Esplora/explorer smoke + flake check -> adversarial review |
+| `wp-rbitcoin-v0_10` | `3ce72cb` | `7369fb9` | testnet5 node source/lock/pins, differential RPC + migration harness, DEPLOY upgrade text, UPSTREAM_DEPS, changelog fragment | no lab/AP5 pin movement; fresh datadirs only | old/new differential + rbitcoin/reorg/TP e2e + Ark/Esplora/explorer smoke + flake check -> adversarial review |
 | `wp-dep-security` | `3ce72cb` | `f278f62` (URL complete; sqlx blocked) | sqlx/url targeted lock update, flake vendor hash, changelog fragment | no broad cargo update, no UPSTREAM_DEPS edit | fmt/clippy/workspace + disposable DB/Redis + Nix + audit -> adversarial review |
 
 Outcome so far: `wp-dep-security` merged locally with only `url` 2.5.9 and
@@ -531,5 +531,13 @@ bark/rusqlite 0.31's 0.28.0 native link. Deleting the inactive sqlx-sqlite
 entry was experimentally shown not to help; Cargo re-resolves it. This is an
 explicit deferred migration, not a completed security fix.
 
-After both merge, an independent adversarial-review agent re-runs a risk-
-selected subset and must explicitly APPROVE before the wave is called done.
+`wp-rbitcoin-v0_10` also merged locally: exact tag commit c04e9fc, NAR and
+source census independently recomputed; differential old/new behavior, all
+three harnesses with explicit v0.10 binaries and final OK, direct captaind
+compatibility, Esplora/explorer, schema-31 migration refusal and final flake
+check all reported green. Public evidence is an addr-fetch at height zero,
+not IBD or a deployment.
+
+An independent adversarial-review agent now owns the final merged-tree gate.
+It must explicitly APPROVE before anything is pushed or the wave is called
+done.
