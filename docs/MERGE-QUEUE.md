@@ -508,3 +508,21 @@ close and the `systemd-run --user` variant each ended with no process left.
 Background: two long orchestrator runs were lost because a lab started from a
 harness shell lives in that shell's systemd scope and is killed with it;
 `setsid nohup` does not escape a cgroup.
+
+## Dependency upgrade wave (2026-11-29)
+
+Plan: `docs/plans/2026-11-29-rbitcoin-v0_10-and-deps-upgrade.md`. The
+testnet5 dev/deploy node moves to rbitcoin v0.10.0; the lab/AP5 node and both
+adopted forks stay pinned. rust-bitcoin PR #7160 merged 2026-11-19 but no
+released stable `bitcoin` has Testnet5, so fork re-convergence is not open.
+Direct semver-compatible updates are none; the two bounded audit fixes are
+sqlx 0.8.6 and url 2.5.9. stratum 0.7/0.9, rusqlite/bark and explorer upgrades
+are deliberately separate.
+
+| branch | base SHA | ready SHA | owned paths | merge notes | gate |
+|---|---|---|---|---|---|
+| `wp-rbitcoin-v0_10` | `3ce72cb` | pending | testnet5 node source/lock/pins, differential RPC + migration harness, DEPLOY upgrade text, UPSTREAM_DEPS, changelog fragment | no lab/AP5 pin movement; fresh datadirs only | old/new differential + rbitcoin/reorg/TP e2e + Ark/Esplora/explorer smoke + flake check -> adversarial review |
+| `wp-dep-security` | `3ce72cb` | pending | sqlx/url targeted lock update, flake vendor hash, changelog fragment | no broad cargo update, no UPSTREAM_DEPS edit | fmt/clippy/workspace + disposable DB/Redis + Nix + audit -> adversarial review |
+
+After both merge, an independent adversarial-review agent re-runs a risk-
+selected subset and must explicitly APPROVE before the wave is called done.
