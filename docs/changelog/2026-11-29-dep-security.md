@@ -15,20 +15,24 @@ Non-normative dependency update; no SPEC changelog bullet is required.
   requested targeted update to 0.8.6 does not resolve while `rusqlite` stays
   at 0.31.0: `sqlx-sqlite` 0.8.6 requires `libsqlite3-sys` ^0.30.1, whose
   `sqlite3` native-library link conflicts with `rusqlite` 0.31.0's
-  `libsqlite3-sys` 0.28.0. Fixing that conflict requires the expressly
-  deferred rusqlite/bark migration, so no sqlx, rusqlite, bark, or manifest
-  change was made. Independently, `sqlx` 0.9.1 is out of scope because it
-  requires Rust 1.94 while this project pins Rust 1.93.
+  `libsqlite3-sys` 0.28.0. Every fixed sqlx 0.8.x release has that same
+  requirement. Removing the inactive `sqlx-sqlite` package entry does not
+  help: Cargo reintroduces it during resolution. Fixing the conflict requires
+  the expressly deferred rusqlite/bark migration, so no sqlx, rusqlite, bark,
+  or manifest change was made. Independently, `sqlx` 0.9.1 is out of scope
+  because it requires Rust 1.94 while this project pins Rust 1.93.
 
 ## Deferred findings
 
 - RUSTSEC-2026-0459: `libsqlite3-sys` 0.28.0 through
   `bark-wallet`/`rusqlite` 0.31.0 remains deferred. The advisory requires
   `libsqlite3-sys` >=0.39.0, which needs a breaking rusqlite/bark migration.
-- RUSTSEC-2023-0071: `rsa` 0.9.10 remains as an unreferenced Cargo.lock
-  entry. `cargo tree --all-features --target all -i rsa` reports
-  "warning: nothing to print." and exits successfully; there is no current
-  inverse dependency path in the workspace graph.
+- RUSTSEC-2023-0071: `rsa` 0.9.10 remains. `cargo tree --all-features
+  --target all -i rsa` reports "warning: nothing to print." and exits
+  successfully; there is no current inverse dependency path in either
+  workspace graph. The lockfile retains an inactive optional reference through
+  `sqlx-mysql`, so this is not a strictly unreferenced package entry and it
+  was not deleted.
 - The standalone `spc_ark_e2e` audit additionally reports six `zip` 3.0.0
   advisories (RUSTSEC-2026-0367, RUSTSEC-2026-0368, RUSTSEC-2026-0369,
   RUSTSEC-2026-0429, RUSTSEC-2026-0545, and RUSTSEC-2026-0548) through the
