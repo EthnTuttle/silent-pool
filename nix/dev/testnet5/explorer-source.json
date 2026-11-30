@@ -10,7 +10,7 @@
   "frontend": "Solid + Vite, built offline from the pinned bun lockfile",
   "server_binary": "rbitcoin-space",
   "upstream_cargo_git_dependencies": [],
-  "testnet5_support": "native: {TESTNET5_*} env, served under /testnet5, needs rbitcoin newer than v0.9.2 (docs/DEPLOY.md#testnet-5); node pin 8af95b8 contains the required 94dce31b",
+  "testnet5_support": "native: {TESTNET5_*} env, served under /testnet5, needs rbitcoin newer than v0.9.2 (docs/DEPLOY.md#testnet-5); node pin c04e9fc contains the required 94dce31b",
   "discovered_via": "github.com/smolcars/rbitcoin-space string in https://rbitcoin.space/assets/app-o0NPwaJl.js (CSP self-only site, 2026-11-18)",
   "qualification": "build and loopback-serve validation only; no public deployment claim"
 }

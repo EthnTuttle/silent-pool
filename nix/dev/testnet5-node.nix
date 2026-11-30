@@ -27,7 +27,7 @@ assert nodeSource.narHash == pin.nar_hash;
 assert builtins.hashFile "sha256" (nodeSource.outPath + "/Cargo.lock") == pin.cargo_lock_sha256;
 pkgs.rustPlatform.buildRustPackage {
   pname = "rbitcoin-node-testnet5-dev";
-  version = "0.9.99-8af95b8";
+  version = "0.10.0-c04e9fc";
   inherit src;
   rustc = rust;
   cargo = rust;
@@ -63,7 +63,7 @@ pkgs.rustPlatform.buildRustPackage {
   installCheckPhase = ''
     runHook preInstallCheck
     "$out/bin/rbitcoin-node" --version > "$out/share/testnet5-dev/version.txt" 2>&1
-    grep -F 'rbitcoin-node 0.9.99' "$out/share/testnet5-dev/version.txt"
+    grep -F 'rbitcoin-node 0.10.0' "$out/share/testnet5-dev/version.txt"
     "$out/bin/rbitcoin-node" --help > "$TMPDIR/testnet5-node-help" 2>&1
     grep -F testnet5 "$TMPDIR/testnet5-node-help"
     ${pkgs.python3}/bin/python3 -B ${./testnet5}/test-validator.py

@@ -7,7 +7,7 @@ the owner's satisfaction with the current regtest lab and separate approval.
 ## Source/build contract
 
 - Root non-flake input `testnet5-node-src` is **Git**, revision
-  `8af95b811d81b4797afb69a655fc100202d57ca6`, without submodules. `source.json`
+  `c04e9fc7c213e6549691252d53086ecce8fa8265`, without submodules. `source.json`
   records the verified NAR and Cargo.lock hashes. Updating the package pin,
   this record, root flake lock and UPSTREAM_DEPS is one atomic integration.
 - This adds `rbitcoin-node-testnet5-dev`; the c150577 lab node remains a
@@ -21,21 +21,22 @@ the owner's satisfaction with the current regtest lab and separate approval.
   upstream portable musl release and not byte-identical to it. The reviewed
   upstream musl recipe has separate build/host linker flags and crane layers;
   this package does not claim to reuse those compiled artifacts.
-- Git source is 1350 blobs / 22353155 bytes before filtering. Product input
+- Git source is 1369 blobs / 25304711 bytes before filtering. Product input
   keeps root Cargo files and crates/fuzz fixture trees; it excludes git,
   targets, datadirs, logs, caches, corpus/artifacts and generated outputs.
   Upstream `third_party/bitcoin` is a gitlink, not downloaded; product build
   and the listed self-contained BIP54/95 vectors do not need that corpus.
   Do not point this input at an unfiltered local worktree.
 - Install checks run version/help and offline Python negative controls only.
-  They do not start the node. The package's status stays unqualified until
-  the separately scheduled build/consensus/runtime evidence is recorded.
+  They do not start the node. The separately scheduled build and live runtime
+  checks are additional evidence, not a claim that the full upstream consensus
+  suite ran.
 
 Authoritative source at this revision:
-<https://github.com/rbitcoin-org/rbitcoin/tree/8af95b811d81b4797afb69a655fc100202d57ca6>.
-See `changelog.d/testnet5.md`, `COMPAT.md:106-107`,
-`crates/rbitcoin-consensus/src/params.rs:206-223,705-723`,
-`crates/rbitcoin-net/src/seeds.rs:78-94`, and node config `apply_kv`.
+<https://github.com/rbitcoin-org/rbitcoin/tree/c04e9fc7c213e6549691252d53086ecce8fa8265>.
+See the v0.10.0 section of `CHANGELOG.md`, `COMPAT.md`,
+`crates/rbitcoin-consensus/src/params.rs`, `crates/rbitcoin-net/src/seeds.rs`,
+and node config `apply_kv`.
 
 ## Lightweight checks (no node or network endpoint)
 
@@ -55,24 +56,19 @@ tests use mocked responses only: no listening socket or node is needed.
 `rpc-fixture.json` is synthetic input for this offline CLI test, not a node
 observation or evidence that the public chain is at height zero.
 
-## Heavy checks: parent allocation required, not run in this packet
+## Heavy checks
 
-Acquire `/tmp/opencode/silent-pool-heavy-build.lock` with nonblocking flock
-for the **entire** invocation, respecting the priority reservation JSON.
-After acquiring, check actual `/nix/store` and build-temp filesystems have
-at least 50 GiB available and estimated peak growth leaves at least 20 GiB.
-Use the existing assigned target/cache; no new target per review revision.
-
-Build command after the parent assigns the slot:
+Build the package with:
 
 ```sh
 nix build --no-link --no-write-lock-file .#rbitcoin-node-testnet5-dev
 ```
 
-Retain derivation/output paths, build log and installed
+Retain derivation/output paths, the build log and installed
 `share/testnet5-dev/{source.json,Cargo.lock,binaries.sha256,version.txt}`.
-This command has not been run. Same-source two-build byte identity has not
-been measured; do not repeat heavy builds just to broaden a passing check.
+Same-source two-build byte identity has not been measured; do not repeat heavy
+builds just to broaden a passing check. The v0.10.0 re-pin validation also runs
+the node, but does not claim the full upstream consensus suite.
 
 Targeted upstream tests, in a later assigned Rust-1.95 Nix shell using the
 same source and an approved existing target directory (commands unrun):
