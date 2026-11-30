@@ -77,7 +77,10 @@
             # bitcoin 0.32.102 to the EthnTuttle/rust-bitcoin git fork and
             # the bark crates to EthnTuttle/bark 8c38e07ee in Cargo.lock
             # (previous pin sha256-Cij0Q0TwtwxODWxinPiH2kXi9DznDF4yMqMAACyDjQI=).
-            hash = "sha256-vqXo2u0pi1oEkFtJqh9ygFS5m9xh1mWu5dVUkgu+ciI=";
+            # 2026-11-29: refreshed after url 2.5.9 required form_urlencoded
+            # 1.2.3 in Cargo.lock (previous pin
+            # sha256-vqXo2u0pi1oEkFtJqh9ygFS5m9xh1mWu5dVUkgu+ciI=).
+            hash = "sha256-MPejJ2jC1vd53mPbHi26kGevINsNVsDPg9UK/oqQxlw=";
           };
           doCheck = false;
         };
