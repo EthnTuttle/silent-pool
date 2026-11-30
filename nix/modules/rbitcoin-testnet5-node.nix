@@ -112,11 +112,13 @@ in {
 
     seedNodes = mkOption {
       type = types.listOf types.str;
-      # No DNS/fixed seeds exist at the source pin; this published peer is
-      # the bootstrap recorded in nix/dev/testnet5/network.json. Discovery
-      # stays on, so the addrman grows past it.
-      default = [ "lapis.erisian.com.au:18353" ];
-      description = "Bootstrap peers (`seed_node=`, additive; discovery stays on).";
+      # No DNS/fixed seeds exist at the source pin. rbitcoin's seed_node
+      # accepts a numeric IP (or onion), not a DNS hostname: this is the
+      # maintainer-published lapis.erisian.com.au peer resolved on 2026-11-30.
+      # Revalidate it before deployment. Discovery stays on, so the addrman
+      # grows past it.
+      default = [ "175.45.182.145:18353" ];
+      description = "Bootstrap peers (`seed_node=`, numeric IP/onion, additive; discovery stays on).";
     };
 
     logLevel = mkOption { type = types.str; default = "info"; };

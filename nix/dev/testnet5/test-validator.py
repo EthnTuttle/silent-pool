@@ -17,7 +17,7 @@ def fixture():
         "getblockchaininfo": {"chain": "testnet5", "blocks": 0, "initialblockdownload": True},
         "getblockhash": validator.NETWORK["genesis_hash"],
         "getblockheader": validator.NETWORK["genesis_header_hex"],
-        "getnetworkinfo": {"version": 190000, "subversion": "/rbitcoin:0.9.99/"},
+        "getnetworkinfo": {"version": 190000, "subversion": "/rbitcoin:0.10.0/"},
     }
 
 
