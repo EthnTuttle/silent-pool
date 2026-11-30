@@ -4,6 +4,18 @@ Live build board. `docs/IMPLEMENTATION-PLAN.md` defines the packets and gates.
 A packet is Done only when its tests exist, `nix flake check` passes, both
 reviews are recorded for risky packets, and the commit is pushed.
 
+Dependency upgrade (2026-11-30 board update): the Testnet5 dev/deploy node is
+rbitcoin v0.10.0 at c04e9fc (the lab/AP5 node remains separate). Independent
+adversarial review APPROVED the old/new differential, live e2e/TP, direct
+captaind/Esplora/explorer smoke, schema-31 migration refusal, lock/vendor
+checks and final flake gate; see
+docs/reviews/2026-11-30-dependency-upgrade-adversarial-review.md. url 2.5.9
+clears RUSTSEC-2026-0592. SQLx and the bark/rusqlite SQLite migration remain
+explicitly blocked on the native-link conflict, not allowlisted. Public
+Testnet5 evidence is height-zero addr-fetch only; no IBD or deployment-
+readiness claim. rust-bitcoin PR #7160 has merged but no stable release with
+Testnet5 exists, so both adopted forks remain pinned.
+
 Lab run (2026-11-19/20 board update): the first self-hosted lab run since the
 chain-identity gate and the ladder needed three fixes to start and mine (ark
 roles after fronts, explicitly unaudited miners for profile-less scenarios,

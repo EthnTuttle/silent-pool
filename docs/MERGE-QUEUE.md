@@ -538,6 +538,13 @@ compatibility, Esplora/explorer, schema-31 migration refusal and final flake
 check all reported green. Public evidence is an addr-fetch at height zero,
 not IBD or a deployment.
 
-An independent adversarial-review agent now owns the final merged-tree gate.
-It must explicitly APPROVE before anything is pushed or the wave is called
-done.
+Final review (2026-11-30): `wp-upgrade-review` APPROVE (`131e897`, report
+`docs/reviews/2026-11-30-dependency-upgrade-adversarial-review.md`). The
+reviewer independently reran tag/source verification, the old/new
+differential, live e2e and native TP, migration refusal, direct captaind,
+Bark/Esplora/explorer smoke, lock/vendor/audit checks and the final merged
+flake check. Residual limits: public evidence is height-zero addr-fetch, not
+IBD; the seed IP is time-sensitive; SQLx/sqlite/rsa and dev-only zip findings
+remain disclosed. Reorg e2e, Core-32.1 Ark e2e, funded Bark lifecycle and full
+upstream consensus suites were inspected from logs rather than personally
+rerun by the reviewer.
