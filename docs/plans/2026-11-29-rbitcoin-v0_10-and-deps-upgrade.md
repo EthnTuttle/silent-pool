@@ -58,9 +58,13 @@ remain authoritative until each packet merges.
    consumes. Assert the SPc block and BIP54/witness behavior, not merely RPC 200.
 5. Existing e2e gates with the new binary: `regtest-rbitcoin-e2e.sh`,
    `regtest-rbitcoin-reorg-e2e.sh`, and `regtest-rbitcoin-tp-e2e.sh` (native
-   TP + SubmitSolution). Then `spc_ark_e2e/run_e2e.sh` with the forked captaind
-   and v31-compatible node config. Run the bark-wallet/Esplora and
-   `rbitcoin-space-testnet5` smoke again.
+   TP + SubmitSolution). Set `RBITCOIN_NODE` and `RBITCOIN_CLI` explicitly -
+   their defaults are an external checkout, and an absent binary can produce
+   a zero-exit `SKIP`; require the final `OK`. `spc_ark_e2e/run_e2e.sh` uses
+   ark-testing's `bitcoind`, so it is an independent Ark regression gate, NOT
+   proof of rbitcoin compatibility. Additionally run a direct forked-captaind
+   + new-rbitcoin wiring smoke with v31-compatible config, then the
+   bark-wallet/Esplora and `rbitcoin-space-testnet5` smokes against that node.
 6. Migration test on a disposable 0.9 regtest datadir: capture a backup, open
    it with v0.10, prove schema 31 behavior, then prove the old binary refuses
    it. The deploy runbook must require a fresh datadir or a verified backup and
