@@ -15,7 +15,7 @@
     # Independent future-development input; never used by the regtest lab.
     # Git preserves blobs (including export-subst content); no archive source.
     testnet5-node-src = {
-      url = "git+https://github.com/rbitcoin-org/rbitcoin.git?rev=c04e9fc7c213e6549691252d53086ecce8fa8265&shallow=1";
+      url = "git+https://github.com/rbitcoin-org/rbitcoin.git?rev=221e8d2039bae2e9058591754f0d1e5129978978&shallow=1";
       flake = false;
     };
   };

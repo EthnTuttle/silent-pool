@@ -8,6 +8,6 @@
   "getblockheader": "00c0302200000000000000000000000000000000000000000000000000000000000000008de2a6b556ecb56779c34481ede767f09b2ae214f37ab1ad34085b5cb699588c91ebf76affff0f1a31913d65",
   "getnetworkinfo": {
     "version": 190000,
-    "subversion": "/rbitcoin:0.10.0/"
+    "subversion": "/rbitcoin:0.10.1/"
   }
 }
