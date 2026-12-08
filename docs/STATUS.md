@@ -4,8 +4,19 @@ Live build board. `docs/IMPLEMENTATION-PLAN.md` defines the packets and gates.
 A packet is Done only when its tests exist, `nix flake check` passes, both
 reviews are recorded for risky packets, and the commit is pushed.
 
+Testnet5 patch update (2026-12-07 board update): the dev/deploy node is
+rbitcoin v0.10.1 at 221e8d20, with compatible bdk_wallet 3.2.1,
+pin-project-lite 0.2.19 and serde_json 1.0.157 in both workspace lockfiles.
+Independent adversarial review APPROVE (`dbc3383`, report
+docs/reviews/2026-12-07-testnet5-v0_10_1-adversarial-review.md) after
+re-running the v0.10.0/v0.10.1 differential, native TP, migration refusal,
+direct captaind/Bark/Esplora/explorer smoke, lock/vendor/audit checks, the
+cpu-miner timing test and the final flake gate. Only RUSTSEC-2026-0649/0650
+were cleared; SQLx, sqlite, RSA and dev-only zip findings stay disclosed.
+Public evidence remains connectivity/partial IBD only.
+
 Dependency upgrade (2026-11-30 board update): the Testnet5 dev/deploy node is
-rbitcoin v0.10.0 at c04e9fc (the lab/AP5 node remains separate). Independent
+rbitcoin v0.10.1 at 221e8d20 (the lab/AP5 node remains separate). Independent
 adversarial review APPROVED the old/new differential, live e2e/TP, direct
 captaind/Esplora/explorer smoke, schema-31 migration refusal, lock/vendor
 checks and final flake gate; see

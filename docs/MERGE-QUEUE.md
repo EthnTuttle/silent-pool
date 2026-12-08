@@ -551,6 +551,17 @@ rerun by the reviewer.
 
 ## Testnet5 v0.10.1 + compatible patches (2026-12-07)
 
+Outcome (2026-12-07): implementation merged locally (node c04e9fc -> 221e8d20,
+plus bdk_wallet/pin-project-lite/serde_json in both workspaces), then
+independent adversarial review **APPROVE** (`dbc3383`, report
+`docs/reviews/2026-12-07-testnet5-v0_10_1-adversarial-review.md`). The
+reviewer independently rebuilt source/vendor/node, reran the old/new
+differential, native TP with SubmitSolution evidence, migration refusal,
+direct captaind/Bark/Esplora/explorer smoke, both audits, the timing-sensitive
+cpu-miner test and the final flake check. Non-blocking residuals: STATUS now
+names v0.10.1; public Testnet5 evidence is connectivity/partial IBD only;
+reorg/Core-32.1 Ark e2e were inspected rather than personally rerun.
+
 User cap: no more than four agents. Used two: one implementation
 (`wp-testnet5-v0_10_1`) and one independent adversarial review. Scope: the
 Testnet5 dev/deploy node to v0.10.1, plus compatible bdk_wallet 3.2.1 and
