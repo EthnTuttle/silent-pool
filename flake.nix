@@ -82,8 +82,10 @@
             # sha256-vqXo2u0pi1oEkFtJqh9ygFS5m9xh1mWu5dVUkgu+ciI=).
             # 2026-12-07: refreshed after bdk_wallet 3.2.1 and
             # pin-project-lite 0.2.19 changed Cargo.lock (previous pin
-            # sha256-MPejJ2jC1vd53mPbHi26kGevINsNVsDPg9UK/oqQxlw=).
-            hash = "sha256-DwNC5iZSzS4seBjmkr8xV0kALb91BUN9swBffXrmvaA=";
+            # sha256-MPejJ2jC1vd53mPbHi26kGevINsNVsDPg9UK/oqQxlw=), then
+            # after serde_json 1.0.157 (previous pin
+            # sha256-DwNC5iZSzS4seBjmkr8xV0kALb91BUN9swBffXrmvaA=).
+            hash = "sha256-WGcH19yagTmBgAsxBJFFAF20cmPcKJzt8VUS3a1CxSk=";
           };
           doCheck = false;
         };
