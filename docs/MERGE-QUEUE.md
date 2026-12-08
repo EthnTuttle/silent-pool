@@ -548,3 +548,11 @@ IBD; the seed IP is time-sensitive; SQLx/sqlite/rsa and dev-only zip findings
 remain disclosed. Reorg e2e, Core-32.1 Ark e2e, funded Bark lifecycle and full
 upstream consensus suites were inspected from logs rather than personally
 rerun by the reviewer.
+
+## Testnet5 v0.10.1 + compatible patches (2026-12-07)
+
+User cap: no more than four agents. Used two: one implementation
+(`wp-testnet5-v0_10_1`) and one independent adversarial review. Scope: the
+Testnet5 dev/deploy node to v0.10.1, plus compatible bdk_wallet 3.2.1 and
+pin-project-lite 0.2.19 in the workspaces that need them. The simulation
+lab/AP5 node, explorer, bark/rusqlite and stratum stay unchanged.
