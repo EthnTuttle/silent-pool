@@ -44,7 +44,7 @@ posture, never a production pattern.
 
 | Unit | Binary (flake package) | Listeners |
 |---|---|---|
-| `rbitcoin-testnet5.service` | `rbitcoin-node-testnet5-dev` (v0.10.0, pin `c04e9fc`) | P2P `0.0.0.0:18353` public; RPC `127.0.0.1:18352` cookie-auth; health+metrics `127.0.0.1:9332` |
+| `rbitcoin-testnet5.service` | `rbitcoin-node-testnet5-dev` (v0.10.1, pin `221e8d2`) | P2P `0.0.0.0:18353` public; RPC `127.0.0.1:18352` cookie-auth; health+metrics `127.0.0.1:9332` |
 | `captaind-testnet5.service` | `captaind-testnet5` (fork `8c38e07`) | gRPC `127.0.0.1:3535` (public API), `:3536` admin, `:3537` integration - all loopback |
 | `postgresql.service` | nixpkgs | local Unix socket only; DBs `spc-pool`, `captaind` (peer auth, no passwords) |
 | `redis-spc.service` | nixpkgs | `127.0.0.1:6379` |
@@ -143,7 +143,7 @@ nixos-rebuild switch --flake .#spc-testnet5-host --target-host root@<vps>
 journalctl -fu rbitcoin-testnet5
 ```
 
-Expect `rbitcoin-node starting version=0.10.0 network=testnet5` and
+Expect `rbitcoin-node starting version=0.10.1 network=testnet5` and
 header/block progress from the bootstrap peer
 (`175.45.182.145:18353`, resolved from the maintainer-published
 `lapis.erisian.com.au` on 2026-11-30; no DNS seeds exist at the pin -
@@ -156,7 +156,7 @@ it. Sanity-check RPC + cookie + the captaind version gate in one shot:
 curl -s --user "$(cat /etc/spc/secrets/rbitcoin-rpc.cookie)" \
   -d '{"id":1,"method":"getnetworkinfo","params":[]}' http://127.0.0.1:18352/
 # -> "version": 310000  (config-level claim for captaind's v31 gate;
-#    the node's real identity stays /rbitcoin:0.10.0/)
+#    the node's real identity stays /rbitcoin:0.10.1/)
 ```
 
 `captaind-testnet5` starts after the node, creates its wallet on first
@@ -268,11 +268,11 @@ VPS.
 
 ## 8. Backup / restore / upgrades
 
-### rbitcoin 0.9 -> v0.10.0: fresh datadir preferred
+### rbitcoin 0.9 -> v0.10.1: fresh datadir preferred
 
 The node re-pin is opt-in packaging, not authorization to upgrade a running
 host. **Prefer a fresh, empty `/var/lib/rbitcoin-testnet5` and resync from the
-explicit Testnet5 peers.** Do not point v0.10.0 at an existing datadir merely
+explicit Testnet5 peers.** Do not point v0.10.1 at an existing datadir merely
 because a `nixos-rebuild switch` would do so automatically, and never open the
 only copy with the new binary.
 
@@ -280,21 +280,29 @@ If an operator explicitly chooses an in-place migration instead:
 
 1. Stop the pool and captaind, then stop `rbitcoin-testnet5` cleanly. Back up
    and verify a copy of the **whole** `/var/lib/rbitcoin-testnet5` datadir
-   (including `data` and `peers`) before starting v0.10.0. Keep that backup
+   (including `data` and `peers`) before starting v0.10.1. Keep that backup
    offline and unchanged.
-2. Opening the 0.9 datadir with v0.10.0 rewrites it in place to **schema 31**.
+2. Opening the 0.9 datadir with v0.10.1 rewrites it in place to **schema 31**.
    This is not a full reindex, but it is irreversible for the old software:
    **the 0.9 binary will not reopen it**. The address book is saved with an
    **`rbitcoin-peers-v3` header**, which 0.9 does not preserve.
-3. **There is no rollback after v0.10.0 has opened the datadir.** To return to
+3. **There is no rollback after v0.10.1 has opened the datadir.** To return to
    0.9, restore the pre-upgrade whole-datadir backup into a separate/fresh
    location and run 0.9 only against that restored copy. Never downgrade the
    schema in place.
 
+v0.10.1 additionally makes a crash-torn Class A append tail recoverable on
+open: rows above the durable named creates are cut without being served, and
+the shorter lengths are stored and synced before the next append. This fixes a
+power-loss/kernel-crash/VM-reset failure mode; it does not make the schema-31
+migration reversible, and a lost synced overflow row below the named creates
+still refuses when later rows survive. The pre-upgrade backup requirement is
+unchanged.
+
 The module performs no datadir migration or backup itself. Public P2P remains
 opt-in and Testnet5 bootstrap remains explicit through
 `services.rbitcoin-testnet5.seedNodes` (default `175.45.182.145:18353`,
-resolved from `lapis.erisian.com.au` on 2026-11-30); v0.10.0 ships no Testnet5
+resolved from `lapis.erisian.com.au` on 2026-11-30); v0.10.1 ships no Testnet5
 DNS/fixed seeds. `seed_node` takes a numeric IP (or onion), not a DNS hostname.
 Revalidate peers before deployment. The captaind compatibility setting stays
 `rpc_client_version=310000`.

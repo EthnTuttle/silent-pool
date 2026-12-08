@@ -15,7 +15,7 @@
     # Independent future-development input; never used by the regtest lab.
     # Git preserves blobs (including export-subst content); no archive source.
     testnet5-node-src = {
-      url = "git+https://github.com/rbitcoin-org/rbitcoin.git?rev=c04e9fc7c213e6549691252d53086ecce8fa8265&shallow=1";
+      url = "git+https://github.com/rbitcoin-org/rbitcoin.git?rev=221e8d2039bae2e9058591754f0d1e5129978978&shallow=1";
       flake = false;
     };
   };
@@ -80,7 +80,12 @@
             # 2026-11-29: refreshed after url 2.5.9 required form_urlencoded
             # 1.2.3 in Cargo.lock (previous pin
             # sha256-vqXo2u0pi1oEkFtJqh9ygFS5m9xh1mWu5dVUkgu+ciI=).
-            hash = "sha256-MPejJ2jC1vd53mPbHi26kGevINsNVsDPg9UK/oqQxlw=";
+            # 2026-12-07: refreshed after bdk_wallet 3.2.1 and
+            # pin-project-lite 0.2.19 changed Cargo.lock (previous pin
+            # sha256-MPejJ2jC1vd53mPbHi26kGevINsNVsDPg9UK/oqQxlw=), then
+            # after serde_json 1.0.157 (previous pin
+            # sha256-DwNC5iZSzS4seBjmkr8xV0kALb91BUN9swBffXrmvaA=).
+            hash = "sha256-WGcH19yagTmBgAsxBJFFAF20cmPcKJzt8VUS3a1CxSk=";
           };
           doCheck = false;
         };
