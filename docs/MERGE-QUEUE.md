@@ -561,6 +561,18 @@ release; v0.10.2 is an upstream dev/deploy-node update, not a lab-profile
 relabel. Public evidence from this wave must remain connectivity/partial
 IBD unless a real tip is independently established.
 
+The same wave also carries the user-directed fork-maintenance work, with a
+hard cap of four agent sessions. The simulation-lab node (custom rbitcoin) and
+the Testnet5 Bark fork are being converted from opaque long-lived forks into
+regenerable feature sets documented in `docs/patches/`. The lab node is being
+rebuilt as small feature commits on rbitcoin v0.10.2, and the Bark fork on the
+upstream v0.9.0 release; the old pins/branches are retained as evidence and
+fallback. Agents: `wp-rbitcoin-v0_10_2` (dev/deploy node), `wp-dep-serde-refresh`
+(serde yank), `wp-lab-node-v0_10_2` (lab node spec + v0.10.2 rebuild), and
+`wp-bark-v09-testnet5` (Bark v0.9.0 spec + rebuild). Cross-review uses the
+same four sessions after implementation; the local-deployment test runs on
+the merged tree.
+
 | branch | base SHA | ready SHA | owned paths | merge notes | gate |
 |---|---|---|---|---|---|
 | `wp-rbitcoin-v0_10_2` | `c4e6a37` | pending | testnet5 node pin/source/validators, deployment docs, changelog fragment | node-only; no root Cargo lock edits | v0.10.1/v0.10.2 differential + e2e/TP + migration + smoke -> review |
