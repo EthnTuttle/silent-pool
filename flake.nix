@@ -85,7 +85,10 @@
             # sha256-MPejJ2jC1vd53mPbHi26kGevINsNVsDPg9UK/oqQxlw=), then
             # after serde_json 1.0.157 (previous pin
             # sha256-DwNC5iZSzS4seBjmkr8xV0kALb91BUN9swBffXrmvaA=).
-            hash = "sha256-WGcH19yagTmBgAsxBJFFAF20cmPcKJzt8VUS3a1CxSk=";
+            # 2026-12-09: refreshed after serde/serde_core/serde_derive
+            # 1.0.230 replaced the yanked 1.0.229 entries (previous pin
+            # sha256-WGcH19yagTmBgAsxBJFFAF20cmPcKJzt8VUS3a1CxSk=).
+            hash = "sha256-+8Ol5s6U9sqs8237NfxunTZgLIZ3CWj83WebWbl3hqQ=";
           };
           doCheck = false;
         };
