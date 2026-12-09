@@ -40,6 +40,9 @@ sys.path.insert(0, str(SCRIPT_DIR / "lab-live"))
 import oracle  # noqa: E402
 
 SUMMARY_VERSION = 1
+# Native v0.10.2 regtest retarget ceiling for the 10 s / 24-block lab schedule.
+# It is the effective first-period start/overlay and easiest retarget target.
+NATIVE_RETARGET_BITS = "0x1f444444"
 APPROVED_LP2_SNAPSHOT = "5e27e9180e765e8049cbcccbcadc38b24c85d402505108f8f20c320f73961250"
 BASE58_PUBLIC_RE = re.compile(r"(?:[1-9A-HJ-NP-Za-km-z]{30,60})")
 SECRET_KEY_RE = re.compile(
@@ -186,7 +189,7 @@ class Scenario:
             for name in ["live_hashes_per_second", "changed_hashes_per_second", "coverage_height", "first_full_period_height", "second_full_period_height"]:
                 require(name in raw, "scenario_missing_fields", f"retarget scenario missing {name}")
                 require(type(raw[name]) is int and raw[name] > 0, "scenario_integer", f"{name} must be a positive integer")
-            require(raw["pow_bits"] == "0x1e7fffff", "retarget_profile", "retarget mode uses the floor seed and omits --regtest-pow-bits")
+            require(raw["pow_bits"] == NATIVE_RETARGET_BITS, "retarget_profile", "retarget mode uses the native retarget ceiling and omits --regtest-pow-bits")
             require((raw["coverage_height"], raw["first_full_period_height"], raw["second_full_period_height"]) == (24, 48, 72),
                     "retarget_boundaries", "this journey declares live boundaries 24/48/72")
         require(raw["payout_policy"] == "pool_template_exact_owed_pre_ladder",
@@ -925,7 +928,7 @@ class LiveRun:
                 "mtime_ns": stat_result.st_mtime_ns,
             }
         help_specs = [
-            ("node", [str(self.node_binary), "--help"], ["--regtest-pow-bits", "--rpc-cookie-file", "--no-listen", "--no-seeds", "--no-discover", "--max-outbound", "--api-log"]),
+            ("node", [str(self.node_binary), "--help"], ["--regtest-pow-bits", "--regtest-block-time", "--regtest-retarget-interval", "--rpc-cookie-file", "--no-listen", "--no-seeds", "--no-discover", "--max-outbound", "--api-log"]),
             ("pool", [str(self.pool_binary), "--help"], ["--config", "--roles"]),
             ("miner", [str(self.miner_binary), "--help"], ["--config", "--check-config"]),
             ("scanner-find", [str(self.scanner_binary), "find", "--help"], ["--address", "--scan-key", "--from", "--to", "--rpc"]),
@@ -938,7 +941,8 @@ class LiveRun:
                 require(flag in output, "unsupported_cli", f"{name} does not advertise required {flag}")
         if self.scenario.raw["retarget_claim"]:
             node_help = (self.private / "help-node.log").read_text(errors="replace")
-            require("--retarget-regtest" in node_help, "unsupported_cli", "retarget scenario requires --retarget-regtest support")
+            for flag in ("--regtest-block-time", "--regtest-retarget-interval"):
+                require(flag in node_help, "unsupported_cli", f"retarget scenario requires native {flag} support")
         self.capture_sources()
 
     def allocate_ports(self):
@@ -1055,7 +1059,8 @@ loglevel notice
             str(self.node_binary), "--network", "regtest", "--datadir", str(data_dir),
             "--rpc", "--rpc-listen", f"127.0.0.1:{self.ports['node_rpc']}",
             "--rpc-cookie-file", str(self.private / "node-rpc.cookie"),
-        ] + (["--retarget-regtest"] if self.scenario.raw["retarget_claim"] else ["--regtest-pow-bits", self.scenario.raw["pow_bits"]]) + [
+        ] + (["--regtest-block-time", "10", "--regtest-retarget-interval", "24"]
+              if self.scenario.raw["retarget_claim"] else ["--regtest-pow-bits", self.scenario.raw["pow_bits"]]) + [
             "--no-listen", "--no-seeds", "--no-discover", "--max-outbound", "1",
             "--api-log", str(self.private / "node-api.jsonl"), "--log-level", "info",
         ], self.private / "node.log")
@@ -1750,11 +1755,11 @@ workers = [
     def validate_retarget_profile(self):
         consensus = self.rpc.call("getblockchaininfo")["consensus"]
         expected = {
-            "network": "regtest", "pow_limit_bits": "207fffff", "retarget_floor_bits": "1e7fffff",
+            "network": "regtest", "pow_limit_bits": "207fffff", "retarget_floor_bits": NATIVE_RETARGET_BITS[2:],
             "pow_target_spacing": 10, "pow_target_timespan": 240,
             "difficulty_adjustment_interval": 24, "no_pow_retargeting": False,
             "allow_min_difficulty_blocks": False, "enforce_bip94": False,
-            "regtest_pow_bits_overlay": "1e7fffff",
+            "regtest_pow_bits_overlay": NATIVE_RETARGET_BITS[2:],
         }
         for key, value in expected.items():
             require(consensus.get(key) == value, "retarget_profile_mismatch",
@@ -1858,11 +1863,11 @@ workers = [
         require(not oracle.validate_retarget_vector(headers, consensus),
                 "retarget_oracle_mismatch", "one or more actual header nBits values violate the independent retarget vector")
         required_profile = {
-            "pow_limit_bits": "207fffff", "retarget_floor_bits": "1e7fffff",
+            "pow_limit_bits": "207fffff", "retarget_floor_bits": NATIVE_RETARGET_BITS[2:],
             "pow_target_spacing": 10, "pow_target_timespan": 240,
             "difficulty_adjustment_interval": 24, "no_pow_retargeting": False,
             "allow_min_difficulty_blocks": False, "enforce_bip94": False,
-            "regtest_pow_bits_overlay": "1e7fffff",
+            "regtest_pow_bits_overlay": NATIVE_RETARGET_BITS[2:],
         }
         for key, expected in required_profile.items():
             require(consensus[key] == expected, "profile_fingerprint", f"unexpected effective profile field {key}")
