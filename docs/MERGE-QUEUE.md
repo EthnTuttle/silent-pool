@@ -549,6 +549,23 @@ remain disclosed. Reorg e2e, Core-32.1 Ark e2e, funded Bark lifecycle and full
 upstream consensus suites were inspected from logs rather than personally
 rerun by the reviewer.
 
+## Testnet5 v0.10.2 and yanked serde patch wave (2026-12-09)
+
+User cap: at most four agents. Used two implementation agents
+(`wp-rbitcoin-v0_10_2`, `wp-dep-serde-refresh`), one local-deployment
+test agent, and one adversarial reviewer. Scope: Testnet5 dev/deploy node
+v0.10.1 -> v0.10.2; serde/serde_core/serde_derive 1.0.229 (yanked) ->
+1.0.230 in both Rust workspaces. Simulation lab/AP5 node, Bark/rusqlite,
+stratum and explorer stay unchanged. The lab has no matching new custom
+release; v0.10.2 is an upstream dev/deploy-node update, not a lab-profile
+relabel. Public evidence from this wave must remain connectivity/partial
+IBD unless a real tip is independently established.
+
+| branch | base SHA | ready SHA | owned paths | merge notes | gate |
+|---|---|---|---|---|---|
+| `wp-rbitcoin-v0_10_2` | `c4e6a37` | pending | testnet5 node pin/source/validators, deployment docs, changelog fragment | node-only; no root Cargo lock edits | v0.10.1/v0.10.2 differential + e2e/TP + migration + smoke -> review |
+| `wp-dep-serde-refresh` | `c4e6a37` | pending | serde lock updates, vendor hash, changelog fragment | no broad cargo update, no UPSTREAM_DEPS edit | metadata/tests/audit/Nix -> review |
+
 ## Testnet5 v0.10.1 + compatible patches (2026-12-07)
 
 Outcome (2026-12-07): implementation merged locally (node c04e9fc -> 221e8d20,
