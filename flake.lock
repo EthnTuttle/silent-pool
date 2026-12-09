@@ -97,16 +97,16 @@
     "testnet5-node-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1796277009,
-        "narHash": "sha256-sp4aLtSZcWh4NbOG71nblir4R9wXbxFUebLSYp+sw4Q=",
+        "lastModified": 1796670468,
+        "narHash": "sha256-blgRST8Q/HkdwHSfv/sRcJY2Xnc5qOuSgEjhdetnlTA=",
         "ref": "refs/heads/master",
-        "rev": "221e8d2039bae2e9058591754f0d1e5129978978",
+        "rev": "b4f5fa1e6d2a1824a049a64da9fa002ebb04ee12",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/rbitcoin-org/rbitcoin.git"
       },
       "original": {
-        "rev": "221e8d2039bae2e9058591754f0d1e5129978978",
+        "rev": "b4f5fa1e6d2a1824a049a64da9fa002ebb04ee12",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/rbitcoin-org/rbitcoin.git"
