@@ -137,6 +137,51 @@ nixos-rebuild switch --flake .#spc-testnet5-host --target-host root@<vps>
 
 (Equivalently on the host itself: `nixos-rebuild switch --flake .#spc-testnet5-host`.)
 
+## 3a. Local VM rehearsal (disposable, never deployed)
+
+`nixosConfigurations.spc-testnet5-local-vm` imports the same production
+stack module and `host-example.nix` as `spc-testnet5-host`, then adds only
+`qemu-vm.nix` and `nix/deploy/testnet5/local-vm.nix`: 4 GiB RAM, 4 vCPUs, a
+20 GiB disposable disk, headless QEMU, and loopback-only host forwards
+`127.0.0.1:2222 -> guest:22` (SSH) and `127.0.0.1:18081 -> guest:80`
+(nginx). No service is exposed on a public host interface. The guest uses
+the publicly documented throwaway login `root` / `spc-local-only`; this
+target must never be deployed or given real secrets.
+
+Build and boot from a scratch directory (the qcow2 is created in the
+current directory and is disposable):
+
+```sh
+mkdir -p /tmp/spc-testnet5-local-vm
+nix build --out-link /tmp/spc-testnet5-local-vm/result \
+  .#nixosConfigurations.spc-testnet5-local-vm.config.system.build.vm
+cd /tmp/spc-testnet5-local-vm
+./result/bin/run-spc-testnet5-local-vm-vm
+```
+
+In another shell:
+
+```sh
+ssh -p 2222 -o StrictHostKeyChecking=no \
+  -o UserKnownHostsFile=/tmp/spc-testnet5-local-vm/known_hosts \
+  root@127.0.0.1        # password: spc-local-only
+```
+
+On a fresh disk the node/captaind/pool units fail their pre-start checks
+and retry; that is the expected missing-secrets state. Pick up at section
+2 (Secrets) and continue through section 5: provision `/etc/spc` with
+`spc-testnet5-keygen.py` (copy it into the guest), restart the units,
+follow node sync, read ArkInfo with `bark`, fill `/etc/spc/pool.toml`, and
+`systemctl restart spc-pool`. Skip section 3's `nixos-rebuild switch`; the
+VM already booted this configuration.
+
+Stop with `systemctl poweroff` in the guest (or Ctrl-A x in QEMU), wait
+for the QEMU process to exit, then `rm -rf /tmp/spc-testnet5-local-vm` to
+remove the VM and its datadir. This
+is a local rehearsal only: it makes no public-readiness claim, and the Ark
+float stays unfunded unless the operator funds it. Mining, funding and
+public IBD remain operator-only.
+
 ## 4. Node sync
 
 ```sh
