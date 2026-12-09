@@ -7,7 +7,7 @@ the owner's satisfaction with the current regtest lab and separate approval.
 ## Source/build contract
 
 - Root non-flake input `testnet5-node-src` is **Git**, revision
-  `221e8d2039bae2e9058591754f0d1e5129978978` (release v0.10.1), without
+  `b4f5fa1e6d2a1824a049a64da9fa002ebb04ee12` (release v0.10.2), without
   submodules. `source.json` records the verified NAR and Cargo.lock hashes.
   Updating the package pin, this record, root flake lock and UPSTREAM_DEPS is
   one atomic integration.
@@ -22,7 +22,7 @@ the owner's satisfaction with the current regtest lab and separate approval.
   upstream portable musl release and not byte-identical to it. The reviewed
   upstream musl recipe has separate build/host linker flags and crane layers;
   this package does not claim to reuse those compiled artifacts.
-- Git source is 1370 blobs / 25397086 bytes before filtering. Product input
+- Git source is 1372 blobs / 25878256 bytes before filtering. Product input
   keeps root Cargo files and crates/fuzz fixture trees; it excludes git,
   targets, datadirs, logs, caches, corpus/artifacts and generated outputs.
   Upstream `third_party/bitcoin` is a gitlink, not downloaded; product build
@@ -34,8 +34,8 @@ the owner's satisfaction with the current regtest lab and separate approval.
   suite ran.
 
 Authoritative source at this revision:
-<https://github.com/rbitcoin-org/rbitcoin/tree/221e8d2039bae2e9058591754f0d1e5129978978>.
-See the v0.10.1 section of `CHANGELOG.md`, `COMPAT.md`,
+<https://github.com/rbitcoin-org/rbitcoin/tree/b4f5fa1e6d2a1824a049a64da9fa002ebb04ee12>.
+See the v0.10.2 section of `CHANGELOG.md`, `COMPAT.md`,
 `crates/rbitcoin-consensus/src/params.rs`, `crates/rbitcoin-net/src/seeds.rs`,
 and node config `apply_kv`.
 
@@ -68,7 +68,7 @@ nix build --no-link --no-write-lock-file .#rbitcoin-node-testnet5-dev
 Retain derivation/output paths, the build log and installed
 `share/testnet5-dev/{source.json,Cargo.lock,binaries.sha256,version.txt}`.
 Same-source two-build byte identity has not been measured; do not repeat heavy
-builds just to broaden a passing check. The v0.10.1 re-pin validation also runs
+builds just to broaden a passing check. The v0.10.2 re-pin validation also runs
 the node, but does not claim the full upstream consensus suite.
 
 Targeted upstream tests, in a later assigned Rust-1.95 Nix shell using the

@@ -7,11 +7,11 @@ from pathlib import Path
 import re
 
 FILES = {
-    "Cargo.lock": "60b28e18cbe4c0e746c8179fb36e7564d2e17bca66a7745f88b1024559637890",
-    "Cargo.toml": "813bab8606efac26bc7138a34f5ee5f884e257214d40f39d4422596e35f41de3",
+    "Cargo.lock": "b7eccdcecb8933d106249b3874ce4878ecdcc67a0192a8be92e29f33689531f0",
+    "Cargo.toml": "f8a45d92e52d62758769fea1d0f308a44bc9783dc48b2451b23b08d556153bef",
     "rust-toolchain.toml": "12dc5d64dbd96c1b07be2943241d52d9f6127a79ba47a820455ba7b873fc896a",
-    "nix/rbitcoin.nix": "e781d61e33f25274e8417b17a5c19d9af63d148f46690f8465014d12adbeda9b",
-    "crates/rbitcoin-primitives/src/lib.rs": "842588b40157d3796e01f336c5f5679aca31e0914b5758bfde8b7bac1000547a",
+    "nix/rbitcoin.nix": "3c818b568da11046afd25dd5baf817cb6e7529a57cd6a7c6df18880d9a58c532",
+    "crates/rbitcoin-primitives/src/lib.rs": "255b9637d8e3c86891b9e996dc2fe8b88274a684d4cffb26a445763a7b795aed",
     "crates/rbitcoin-consensus/src/params.rs": "acf2a1d4fcf051369eff9cd9a1c59d0bcc676f702b9ce305ccb6010579764e6d",
     "crates/rbitcoin-net/src/seeds.rs": "9e1673e644329db82cf94828a3066157b1f10dbaf7e4daaac031494bb66a7767",
     "crates/rbitcoin-node/src/config.rs": "84b52fc8f0db1319b0800fa43a959bc7457b55b48c5fbfd65c0871c4b6cb9ea0",
