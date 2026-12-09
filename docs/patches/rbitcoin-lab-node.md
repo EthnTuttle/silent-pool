@@ -382,8 +382,8 @@ work.
   and provenance `/nix/store/8ilzmayfp253mbvg4rrn2ckxx44c2b7y-rbitcoin-node-ark-lab-provenance`;
   installed binary SHA256
   `6d93ff7eacbee77c8f1442f59332df66e3009af5de863f669d0e2b857aa40d82`.
-  `nix build .#spc-lab` produced
-  `/nix/store/0qgb77c60sxycn7cw40k2zd1lv3429qn-spc-lab-0.1.0`.
+  `nix build .#spc-lab .#spc-lab-txd` completed successfully on the
+  final source.
   `nix flake check --max-jobs 1` passed all seven checks (fmt, clippy,
   doc, workspace tests, UI, wallet-native-joint, Ark feature tests). The
   first parallel attempt hit the known timing-sensitive

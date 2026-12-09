@@ -55,7 +55,7 @@ Validation evidence: node provenance build
 `/nix/store/8ilzmayfp253mbvg4rrn2ckxx44c2b7y-rbitcoin-node-ark-lab-provenance`
 (binary SHA256
 `6d93ff7eacbee77c8f1442f59332df66e3009af5de863f669d0e2b857aa40d82`),
-`spc-lab` build `/nix/store/0qgb77c60sxycn7cw40k2zd1lv3429qn-spc-lab-0.1.0`,
+successful `nix build .#spc-lab .#spc-lab-txd` on the final source,
 and the `~/.spc-lab/lab-v102-2135` smoke: 311.9 s, 8 blocks, 64 accounted
 shares with zero inconsistencies, and 3 confirmed bookings in pool A. No
 slot-cap, settlement or startup errors. Residual unfunded-Ark VTXO-pool
