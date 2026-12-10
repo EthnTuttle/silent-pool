@@ -150,6 +150,20 @@ stock-server interop evidence) stay at stock `c419159`; the forked build is
 the separate opt-in `captaind-testnet5`/`bark-testnet5` packages
 (`nix/lab/ark-testnet5.nix`).
 
+**v0.9.0 candidate (2026-12-09, NOT adopted).** A fresh
+network-identity-only candidate exists at `EthnTuttle/bark` branch
+`testnet5-0.9` @ `a0c5aa3fcbbbc40000b8cd31298c8ad6036db47c` on peeled
+`bark-0.9.0` (`c84367fecb63dc122125dcb685ab86475698124a`, tag object
+`cf54e270c0653163bceec4519c2e4da1768174c0`). It is not the pin: upstream
+v0.9.0's exact `bdk_wallet = "=3.2.0"` predates the 3.2.1
+security/correctness fixes, and the required `=3.2.1` override fails
+`server::wallet::builder_test::evict_spenders_frees_the_replaced_cpfp_input`
+(`server/src/wallet/mod.rs:1115`, deterministic). The override was
+reverted, no fourth commit was pushed, and silent-pool stays on the
+adopted `testnet5` @ `8c38e07ee` pin, whose lock resolves bdk_wallet
+3.2.1. See `docs/patches/bark-testnet5.md` F8 and
+`docs/decisions/2026-12-09-bark-v0_9-testnet5-fork.md`.
+
 **Re-convergence plan.** These forks are a bridge, not a divergence: when
 rust-bitcoin merges #7160 (or a successor) and releases a `bitcoin` with
 `Network::Testnet5`, and bark follows with a release consuming it, drop the
