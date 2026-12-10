@@ -19,11 +19,57 @@ Pins guarantee reproducibility and a known-good starting point; nothing here gat
 | `stratum-mining/stratum` (`stratum-core`) | `0.6.0` (crates.io) | **Implementation baseline (2026-11-02).** Codec/messages/Noise/SV1 baseline for `spc-pool`, `spc-agent`, `spc-share-ext`; behaviour is checked against the SHA pins above. Project `0x0003`/`0x5350` codecs live in `spc-ext`, so no fork of `extensions_sv2` is required. See `docs/decisions/2026-11-02-native-sv1-nix-and-protocol-baseline.md`. |
 | `stratum-mining/stratum` (`stratum-apps`) | `0.8.0` (crates.io), `network` + `core` features | SV2 Noise accept/connect helpers used by `spc-pool`/`spc-agent`. It pins `secp256k1` 0.28 for its authority key type; the workspace aliases that as `secp256k1_legacy` and keeps 0.29 for `bitcoin` values. Only wire bytes cross the boundary. See `docs/decisions/2026-11-02-slice-stream-and-regtest-baseline.md`. |
 | `EthnTuttle/rbitcoin` | `net/testnet4` @ `7736c8e779d9271b6a0c538881f9758527bc3165` (harnesses validated against the local upstream-master build `e8cf9c9d6`, which includes PR #1385) | **rbitcoin regtest node (2026-11-04), reference point, NOT a build gate.** The Rust full node `testing/regtest-rbitcoin-e2e.sh` and `testing/regtest-rbitcoin-reorg-e2e.sh` run against: regtest PoW overlay (`--regtest-pow-bits`), cookie-authed Core-compatible JSON-RPC (`getblocktemplate`, `submitblock`, `invalidateblock`, `generatetoaddress`, `getblock`/`getblockhash`/`getblockstats`/`getblockcount`) and the SV2 Template Provider. No Cargo dependency: the harness consumes the binary's RPC, so the pin records only which upstream line the harness was validated against; drift is absorbed in-tree per decision `2026-10-14-upstream-own-suite.md`. |
-| `EthnTuttle/rbitcoin` | `c1505776117b1d4d42489f309af33978bbe124cc` (`silent-pool-lab-profile-facts`) | **Published lab build input (2026-11-12).** Exact 2106-file / 30,897,163-byte tested AP1b + consensus-facts r2 source, full manifest `f1592c935e29b0b1fdf6429ad1b84e9ae925e9a9fcccd66b04f3d090680ff20f`, Git tree `8583c44dcaf65bd0d3a4dc95cc88676c53ac58ad`, NAR `sha256-t6LQYTA738Uzstg5AsakWCJS4yGanDBTn4FSpUmhiIU=`. Fetch as Git from `https://github.com/EthnTuttle/rbitcoin.git`, with this immutable revision, `ref = "refs/heads/silent-pool-lab-profile-facts"`, `shallow = true`, `submodules = false`. Archive exports change two bundled Bitcoin files through `export-subst` and do not reproduce that NAR. This is an additional reproducibility binding, not a replacement of reference pin `7736c8e779d9271b6a0c538881f9758527bc3165` or a default/live-node selection change. Parent is the actual implementation baseline `e8cf9c9d61f7c63ae59cc11ab1179cace50ca142`; bundled Bitcoin corpus files match `bitcoin/bitcoin@f0de87f040621468b956f01f526a43a010310501`. Cargo.lock is byte-unchanged. |
+| `EthnTuttle/rbitcoin` | `silent-pool-lab-profile-facts-v0.10.2` @ `5e0acd9c2c503f0323dc5d79861a177976e4688f` | **Published simulation-lab build input (2026-12-09), replacing the c150577 snapshot.** Built from the actual upstream v0.10.2 release tag object `e597aad81d0a8047789a1fa60a6ef9f33d51f781`, peeled commit `b4f5fa1e6d2a1824a049a64da9fa002ebb04ee12`; 3 clean feature commits (RPC compat profile, consensus facts, docs) on that base. Git tree `8b030cc0cc6763660078b31e67a461bb47f5ed0b`, NAR `sha256-EfAfTMctAmS5E4Ir4jqNCjatP48NRwVmU4wdwaVqnJY=`, 1375 files / 25,915,383 bytes (sum of file sizes), Cargo.lock SHA256 `b7eccdcecb8933d106249b3874ce4878ecdcc67a0192a8be92e29f33689531f0` (byte-identical to upstream v0.10.2). Fetch as Git from `https://github.com/EthnTuttle/rbitcoin.git` with this immutable revision, `ref = "refs/heads/silent-pool-lab-profile-facts-v0.10.2"`, `shallow = true`, `submodules = false`; the Bitcoin corpus remains a gitlink and is not a product input. v0.10.2 stock supplies `--regtest-pow-bits`, `--regtest-block-time`, `--regtest-retarget-interval`, and `--rpc-client-version`; the custom delta is limited to `getblockchaininfo.consensus` facts and the named `bark-v31` profile (`rbitcoin_compat` + package-dialect coupling). The old c150577 / manifest `f1592c93...` / NAR `sha256-t6LQ...` remain historical evidence only, not package inputs. AP5's committed source contract predates this pin and is stale; requalification is required. See `docs/patches/rbitcoin-lab-node.md`. |
 | `ark-bitcoin/bark` | `c419159fa54085572f8ca72d2ba1716556a9d3eb` (base); **built from the adopted fork `EthnTuttle/bark` @ `8c38e07ee70b046529a416b170f1ae5c77cc66a0` since 2026-11-17** | **Ark rail (2026-11-02; fork adoption 2026-11-17).** `c419159` is the stock base the prototypes pin and the fork's parent; the workspace and `spc_ark_e2e` lockfiles resolve the fork SHA (see "Adopted forks (2026-11-17)" below - network-identity-only testnet5 support, zero behavior change on existing networks). Covers `ark-lib` (address/mailbox/policy formats and the blinding formula of SPEC §11.8), `bark-server-rpc` (public gRPC surface) and `bark-wallet` (send/board/refresh semantics). The pool (`spc-pool`, feature `ark`) uses stock `bark-wallet` + `ark-lib`; the agent (`spc-agent`) uses `ark-lib` + `bark-server-rpc` via an in-tree thin wallet (SPEC §10 O13 resolved). Excluded from the pin's guarantee: server configuration defaults (`vtxo_lifetime`, fee schedule, `max_arkoor_amount`), discovered per server via `ArkInfo` at startup, never assumed. `bark-server` (`captaind`) is a dev-dependency for regtest runs only. The workspace keeps the `[patch.crates-io] ark-lib` -> git-rev mapping so `spc-crypto`'s `ark-lib = "0.7.1"` and the pinned git crate stay one package (crate identity is load-bearing: `Address`, `Vtxo` and `Keypair` types cross between `spc-crypto`, the adapter and the RPC bindings). The prototype workspaces (`spc_ark/`, `spc_ark_mailbox/`, `spc_ark_client/`) and the lab's stock-interop Nix build (`nix/lab/ark.nix`) stay at stock `c419159`. See `docs/decisions/2026-11-02-bark-adapter.md` and `docs/decisions/2026-11-17-bark-testnet5-fork.md`. |
 | `smolcars/rbitcoin-space` | `77892d714387a2c8b1248f2c47b070489c4f2f12` (master, 2026-11-17) | **Testnet5 explorer, opt-in dev tooling (2026-11-18), NOT a build gate.** The rbitcoin.space explorer (MIT): one Rust server (`rbitcoin-space`, workspace 0.3.0, Rust 1.99.1, registry-only Cargo.lock) plus a Solid/Vite frontend built from the pinned `web/bun.lock`. Pinned in `nix/dev/testnet5/explorer-source.json` (fetchFromGitHub `sha256-E+fGPYsv5Vif6in9DBxdmDaHDPqtRcyeCJ38YevIQ0g=`; frozen bun node_modules FOD `sha256-cNYiP2OxaW6TcThds1gxRhv4RBktAiriAdBNYFh4GTY=`) and built by the opt-in `rbitcoin-space-testnet5` package (`nix/dev/testnet5-explorer.nix`). The pin guarantees: native Testnet5 support (`TESTNET5_*` env, served under `/testnet5`, `data-network` set by `web/public/boot.js` from the path) against an rbitcoin containing `94dce31b` (the dev-node pin `b4f5fa1` qualifies, verified ancestor), and an Esplora-compatible `/api` for the networks it fronts. Excluded: Lightning on testnet5 (LDK has no Testnet5), the public rbitcoin.space deployment's own configuration, and any service/launcher posture - the package ships a loopback `run-testnet5-explorer` only. Provenance: discovered from the live site's same-origin bundle (`github.com/smolcars/rbitcoin-space` in `/assets/app-o0NPwaJl.js`, 2026-11-18); evidence in `docs/analysis/2026-11-18-rbitcoin-space-testnet5.md`. Drift absorbed in-tree per decision `2026-10-14-upstream-own-suite.md`. |
 
+## Simulation lab node v0.10.2 re-pin (2026-12-09)
+
+The lab node is now a clean 3-commit feature branch on the actual upstream
+v0.10.2 tag, not an opaque snapshot. The old `c150577` tree, its manifest and
+NAR, the AP1b patch, and the bundled corpus hashes are evidence only; they are
+not inputs to this build. The branch intentionally carries no `third_party`
+corpus content, build artifacts, or lockfile edits.
+
+Stock v0.10.2 already provides the regtest PoW overlay, native retargeting
+(`--regtest-block-time`, `--regtest-retarget-interval`) and the RPC
+client-version knob. The lab's former `--retarget-regtest` overlay is retired:
+for the 10 s / 24-block lab schedule, use `--regtest-block-time 10
+--regtest-retarget-interval 24`; the native ceiling is `0x1f444444` and is
+also the effective first-period start/overlay reported in
+`getblockchaininfo.consensus`. The old `0x1e7fffff` overlay is harder, not
+easier, than that ceiling: a native-retarget node still accepts it as a valid
+first-period overlay, but `regtest_pow_bits_overlay` then differs from the
+native ceiling and does not reproduce it. Do not pass it expecting the old
+custom schedule.
+
+The exact `getnetworkinfo` user agent is now `/rbitcoin:0.10.2/`.
+`crates/spc-lab-txd/src/net_readiness.rs` is updated accordingly. The old
+`REVIEWED_SOURCE` / `REVIEWED_BINARY` / `REVIEWED_CONSENSUS` tuple in
+`crates/spc-lab-txd/src/send_outcome.rs` is deliberately NOT rebound: the new
+binary/source/profile have not completed AP5 review, so exact-version
+definitive rejection remains disabled for this node. The AP5 committed
+source contract and `testing/lab-ark-funded/readiness_proof.py` still carry
+old source/subversion expectations and must be regenerated and requalified
+before AP5 uses this pin; they were not silently updated.
+
+Validation evidence: node provenance build
+`/nix/store/8ilzmayfp253mbvg4rrn2ckxx44c2b7y-rbitcoin-node-ark-lab-provenance`
+(binary SHA256
+`6d93ff7eacbee77c8f1442f59332df66e3009af5de863f669d0e2b857aa40d82`),
+successful `nix build .#spc-lab .#spc-lab-txd` on the final source,
+and the `~/.spc-lab/lab-v102-2135` smoke: 311.9 s, 8 blocks, 64 accounted
+shares with zero inconsistencies, and 3 confirmed bookings in pool A. No
+slot-cap, settlement or startup errors. Residual unfunded-Ark VTXO-pool
+retries and the known Ark-metrics Redis ACL warning are not node-profile
+failures. `nix flake check --max-jobs 1` passes all seven checks; the
+first parallel attempt hit the known timing-sensitive `spc-cpu-miner`
+lifecycle test, which passed in isolation and in the serial rerun.
+Verification recipe and feature-by-feature reapply instructions:
+`docs/patches/rbitcoin-lab-node.md`.
+
 ## Independent future Testnet5 development node (2026-11-16; v0.10.2 re-pin 2026-12-09)
+
 
 `rbitcoin-org/rbitcoin @ b4f5fa1e6d2a1824a049a64da9fa002ebb04ee12`
 (release v0.10.2, verified annotated tag object
@@ -56,7 +102,8 @@ qualification remains subject to independent review and does not claim the
 full upstream consensus suite. The package is Nix-store-linked glibc, not the
 upstream portable static release. Stock Bark c419159 lacks Testnet5
 support (addressed for this project by "Adopted forks (2026-11-17)" below).
-This input does not replace the c150577 lab pin or authorize a
+This input does not replace the lab pin
+(`5e0acd9c2c503f0323dc5d79861a177976e4688f`) and does not authorize a
 deployment. Adopt this entry, the package files, root flake wiring and its
 new lock node atomically. Future repins update the source record and lock
 together. Validation recipe: `nix/dev/testnet5/README.md`.

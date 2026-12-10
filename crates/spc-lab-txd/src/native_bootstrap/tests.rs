@@ -960,7 +960,8 @@ fn ap5_policy() -> ChainPolicy {
         no_pow_retargeting: true,
         allow_min_difficulty_blocks: true,
         pow_target_spacing: 600,
-        difficulty_adjustment_interval: 2016,
+        // v0.10.2 follows Core's one-day regtest timespan: 86400 / 600 = 144.
+        difficulty_adjustment_interval: 144,
         regtest_pow_bits_overlay: 0x200fffff,
         subsidy_initial_sats: 5_000_000_000,
         subsidy_halving_interval: 150,

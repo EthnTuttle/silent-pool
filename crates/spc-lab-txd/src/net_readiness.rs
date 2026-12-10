@@ -83,9 +83,9 @@
 //! only.
 //!
 //! Source-bound constants verified against the pinned node source
-//! `/nix/store/hzhwz6j2d31y2bm4iz1awyr5s6xzasg9-source`: protocol version
+//! `/nix/store/4qai6j0bz05niy7dk510w3f4wz7kn2xx-source`: protocol version
 //! 70016 (`rbitcoin-net/src/peer.rs`, `OUR_PROTOCOL_VERSION`), subver
-//! `/rbitcoin:0.8.99/` (workspace version, no UA comments in the
+//! `/rbitcoin:0.10.2/` (workspace version, no UA comments in the
 //! admitted argv; the IBD dialer builds it with
 //! `rbitcoin_subversion(env!("CARGO_PKG_VERSION"), &[])`), service base
 //! `NETWORK | WITNESS | P2P_V2` = 0x809 (`rbitcoin-net/src/seeds.rs`,
@@ -113,9 +113,9 @@ pub const EVIDENCE_FORM: &str = "receiver_handshake_with_owned_reverse_tcp";
 /// P2P protocol version the pinned node binaries advertise
 /// (`OUR_PROTOCOL_VERSION`; BIP339 wtxidrelay needs >= 70016).
 pub const EXPECTED_PROTOCOL_VERSION: i64 = 70016;
-/// BIP14 user agent the pinned node sends (workspace version 0.8.99,
+/// BIP14 user agent the pinned node sends (workspace version 0.10.2,
 /// no UA comments).
-pub const EXPECTED_SUBVER: &str = "/rbitcoin:0.8.99/";
+pub const EXPECTED_SUBVER: &str = "/rbitcoin:0.10.2/";
 /// Service bits every non-pruned pinned node advertises:
 /// `NETWORK | WITNESS | P2P_V2`.
 pub const EXPECTED_SERVICE_BASE_MASK: u64 = 0x809;
@@ -777,7 +777,7 @@ impl PeerHandshakeRow {
 
     /// Validate the completed inbound handshake markers against the
     /// pinned node source: protocol 70016, subver
-    /// `/rbitcoin:0.8.99/`, the `NETWORK | WITNESS | P2P_V2` service
+    /// `/rbitcoin:0.10.2/`, the `NETWORK | WITNESS | P2P_V2` service
     /// bits and received VERSION/VERACK accounting. Positive synced
     /// heights, `relaytxes` or `transport_protocol_type` are NOT
     /// handshake indicators and are not required.

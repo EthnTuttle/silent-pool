@@ -79,7 +79,9 @@ consumer is `ce7b703ac0c68e6738e5f4510f056cb1209fa982`.
 
 The current flake provides `rbitcoin-node-ark-lab`, stock `captaind`/`bark`,
 `spc-lab-ark-tools` and the self-hosted launcher. Its node source is the public
-Git revision `c1505776117b1d4d42489f309af33978bbe124cc`; the Ark source is pinned
+Git revision `5e0acd9c2c503f0323dc5d79861a177976e4688f` on branch
+`silent-pool-lab-profile-facts-v0.10.2` (upstream v0.10.2 plus the two
+features in `docs/patches/rbitcoin-lab-node.md`); the Ark source is pinned
 Bark `c419159fa54085572f8ca72d2ba1716556a9d3eb`. Use the flake recipes and
 `UPSTREAM_DEPS.md`, including the node's Git-fetch/export-subst distinction.
 The old external L2 binary described in historical reports is not a fresh-user
@@ -171,8 +173,11 @@ outputs while the subsidy is 50 BTC. The run directory grew by about 1.7 GB
 per hour over the first 20 minutes of a validation run; expect less after each
 halving. This was not measured beyond the first subsidy era.
 
-The node does not retarget. Stopping workers slows blocks in proportion, and
-a block more than 20 minutes after its parent may use regtest's minimum
+The default wrapper profile does not retarget. The node also supports the
+stock v0.10.2 native retarget profile (`--regtest-block-time` and
+`--regtest-retarget-interval`; the lab retarget harness uses 10 s / 24
+blocks). On the default profile, stopping workers slows blocks in proportion,
+and a block more than 20 minutes after its parent may use regtest's minimum
 difficulty (`docs/REGTEST-LAB.md` section 3.2).
 
 To choose another cadence, pass your own `--pow-bits` to the wrapper; it

@@ -2,7 +2,7 @@
   "scenario_version": 1,
   "id": "lp-live-retarget-real-pow-v2",
   "network": "regtest",
-  "pow_bits": "0x1e7fffff",
+  "pow_bits": "0x1f444444",
   "reference_target": "7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
   "share_work_multiplier": 1024,
   "window_n": 8,

@@ -414,13 +414,20 @@ fn ap5_proof_schema_round_trips_with_stable_field_names() {
 /// serialization change that alters these bytes is a contract change.
 /// Regenerate with `emit_canonical_fixture_bytes` after a deliberate
 /// contract change, then freeze the new bytes here.
+///
+/// The fixture is historical AP5 evidence and keeps its original
+/// `/rbitcoin:0.8.99/` identity. A node upgrade must not silently rewrite
+/// it: the current proof is built and validated with the current
+/// `EXPECTED_SUBVER`, then only the two version strings are set back to the
+/// frozen historical value before checking the byte-stable schema.
 #[test]
 fn canonical_fixture_bytes_are_frozen() {
+    const FIXTURE_SUBVER: &str = "/rbitcoin:0.8.99/";
     let planned = ap5_planned();
     let rows = ap5_tcp_rows();
     let before = bracket_at(5_000, &rows);
     let after = bracket_at(5_400, &rows);
-    let proof = decide_directed_dial(
+    let mut proof = decide_directed_dial(
         &dial_of(&planned, "node-b", "node-a"),
         &ap5_identities(),
         &dual_of(vec![completed_row(3, B_EPHEMERAL, A_LISTEN)]),
@@ -430,6 +437,8 @@ fn canonical_fixture_bytes_are_frozen() {
         &planned.listener_ports(),
     )
     .expect("the AP5 B -> A join table proves the dial");
+    proof.handshake.subver = FIXTURE_SUBVER.to_string();
+    proof.handshake_sample_a.subver = FIXTURE_SUBVER.to_string();
     let serialized = serde_json::to_string(&proof).expect("proof serializes");
     let frozen = include_str!("fixture_directed_dial_proof_v3.json").trim();
     assert_eq!(
