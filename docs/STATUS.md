@@ -15,6 +15,24 @@ cpu-miner timing test and the final flake gate. Only RUSTSEC-2026-0649/0650
 were cleared; SQLx, sqlite, RSA and dev-only zip findings stay disclosed.
 Public evidence remains connectivity/partial IBD only.
 
+Patch and fork wave (2026-12-09 board update): the dev/deploy node is now
+rbitcoin v0.10.2 (`b4f5fa1`) and both lockfiles carry serde 1.0.230, clearing
+the yanked-serde warnings. Independent cross-reviews APPROVE both
+(`docs/reviews/2026-12-09-rbitcoin-v0_10_2-cross-review.md`,
+`docs/reviews/2026-12-09-dep-serde-refresh-cross-review.md`). The simulation
+lab node is rebuilt as a three-commit v0.10.2 feature branch
+(`5e0acd9`, `docs/patches/rbitcoin-lab-node.md`) and its independent review
+APPROVE covers source topology, profile behavior and a real lab smoke; AP5
+contracts are intentionally stale and require requalification.
+`nixosConfigurations.spc-testnet5-local-vm` gives a disposable local
+rehearsal path (review APPROVE) without changing production. The Bark v0.9.0
+candidate is HELD after adversarial review: upstream's exact bdk_wallet 3.2.0
+would drop the 3.2.1 security/signing fixes, and a 3.2.1 override fails
+Bark's CPFP spender-eviction test. The adopted Bark `testnet5` branch stays
+`8c38e07` with bdk_wallet 3.2.1; see
+`docs/reviews/2026-12-09-bark-v0_9-candidate-review.md` and
+`docs/patches/bark-testnet5.md`.
+
 Dependency upgrade (2026-11-30 board update): the Testnet5 dev/deploy node is
 rbitcoin v0.10.1 at 221e8d20 (the lab/AP5 node remains separate). Independent
 adversarial review APPROVED the old/new differential, live e2e/TP, direct

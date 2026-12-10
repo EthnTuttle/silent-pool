@@ -553,30 +553,27 @@ rerun by the reviewer.
 
 User cap: at most four agents. Used two implementation agents
 (`wp-rbitcoin-v0_10_2`, `wp-dep-serde-refresh`), one local-deployment
-test agent, and one adversarial reviewer. Scope: Testnet5 dev/deploy node
-v0.10.1 -> v0.10.2; serde/serde_core/serde_derive 1.0.229 (yanked) ->
-1.0.230 in both Rust workspaces. Simulation lab/AP5 node, Bark/rusqlite,
-stratum and explorer stay unchanged. The lab has no matching new custom
-release; v0.10.2 is an upstream dev/deploy-node update, not a lab-profile
-relabel. Public evidence from this wave must remain connectivity/partial
-IBD unless a real tip is independently established.
-
-The same wave also carries the user-directed fork-maintenance work, with a
-hard cap of four agent sessions. The simulation-lab node (custom rbitcoin) and
-the Testnet5 Bark fork are being converted from opaque long-lived forks into
-regenerable feature sets documented in `docs/patches/`. The lab node is being
-rebuilt as small feature commits on rbitcoin v0.10.2, and the Bark fork on the
-upstream v0.9.0 release; the old pins/branches are retained as evidence and
-fallback. Agents: `wp-rbitcoin-v0_10_2` (dev/deploy node), `wp-dep-serde-refresh`
-(serde yank), `wp-lab-node-v0_10_2` (lab node spec + v0.10.2 rebuild), and
-`wp-bark-v09-testnet5` (Bark v0.9.0 spec + rebuild). Cross-review uses the
-same four sessions after implementation; the local-deployment test runs on
-the merged tree.
+test agent, and one adversarial reviewer. Scope: Testnet5 dev/deploy node v0.10.1 -> v0.10.2, serde 1.0.230 in
+both Rust workspaces, a regenerable simulation-lab node on v0.10.2 and a
+Bark v0.9.0 candidate. Cross-review used the same four sessions; a local
+NixOS deployment test ran on the merged tree.
 
 | branch | base SHA | ready SHA | owned paths | merge notes | gate |
 |---|---|---|---|---|---|
-| `wp-rbitcoin-v0_10_2` | `c4e6a37` | pending | testnet5 node pin/source/validators, deployment docs, changelog fragment | node-only; no root Cargo lock edits | v0.10.1/v0.10.2 differential + e2e/TP + migration + smoke -> review |
-| `wp-dep-serde-refresh` | `c4e6a37` | pending | serde lock updates, vendor hash, changelog fragment | no broad cargo update, no UPSTREAM_DEPS edit | metadata/tests/audit/Nix -> review |
+| `wp-rbitcoin-v0_10_2` | `c4e6a37` | `f8b00de` | testnet5 node pin/source/validators, deployment docs, changelog fragment | node-only; no root Cargo lock edits | differential + e2e/TP + migration + smoke; cross-review APPROVE (`docs/reviews/2026-12-09-rbitcoin-v0_10_2-cross-review.md`) |
+| `wp-dep-serde-refresh` | `c4e6a37` | `8f383f0` | serde lock updates, vendor hash, changelog fragment | no broad cargo update | metadata/tests/audit/Nix; cross-review APPROVE (`docs/reviews/2026-12-09-dep-serde-refresh-cross-review.md`) |
+| `wp-lab-node-v0_10_2` | `bc65a92` | `dfffbb3` | lab rbitcoin feature spec/rebuild, nix/lab/ark-node.nix, UPSTREAM_DEPS, LAB-RUNTIME | AP5 source/readiness contracts deliberately stale | upstream/profile tests + real lab smoke + flake check; cross-review APPROVE (`docs/reviews/2026-12-09-lab-node-v0_10_2-adversarial-review.md`) |
+| `wp-local-deploy-test` | `6b857b9` | `6cc03e9` | local-only VM rehearsal target, DEPLOY section 3a | test credential isolated from production | VM boot/login/cleanup; review APPROVE (`docs/reviews/2026-12-09-local-vm-target-review.md`) |
+| `wp-bark-v09-testnet5` | `bc65a92` | `249f5b4` (docs only) | Bark feature spec/candidate, hold decision | adopted pin unchanged at 8c38e07 | REQUEST_CHANGES then HOLD (`docs/reviews/2026-12-09-bark-v0_9-candidate-review.md`): bdk_wallet 3.2.0 drops security fixes; 3.2.1 fails Bark's CPFP eviction test |
+
+Outcome: all four implementation/review branches merged. The adopted
+Testnet5 dev/deploy node is v0.10.2, the lab node is a clean three-commit
+feature branch on v0.10.2, and the local VM rehearsal target is available.
+The Bark v0.9 re-pin is not adopted: `testnet5-0.9` remains a pushed candidate
+with a portable feature spec and a documented hold, while the production
+Bark pin stays `8c38e07` with bdk_wallet 3.2.1. AP5 is not requalified and
+public Testnet5 evidence remains bounded to connectivity/IBD, not deployment
+readiness.
 
 ## Testnet5 v0.10.1 + compatible patches (2026-12-07)
 
