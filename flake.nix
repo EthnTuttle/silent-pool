@@ -628,6 +628,20 @@
           ];
         };
 
+        # LOCAL-ONLY disposable VM rehearsal target. Never deploy it.
+        # Merge-session hunk: keep the first two modules identical to
+        # spc-testnet5-host above (the production host is imported, never
+        # copied); qemu-vm.nix and local-vm.nix are the only additions.
+        nixosConfigurations.spc-testnet5-local-vm = nixpkgs.lib.nixosSystem {
+          system = "x86_64-linux";
+          modules = [
+            self.nixosModules.spc-testnet5-stack
+            ./nix/deploy/testnet5/host-example.nix
+            "${nixpkgs}/nixos/modules/virtualisation/qemu-vm.nix"
+            ./nix/deploy/testnet5/local-vm.nix
+          ];
+        };
+
         overlays.default = final: prev: {
           spc-pool = self.packages.${final.system}.spc-pool;
           spc-agent = self.packages.${final.system}.spc-agent;

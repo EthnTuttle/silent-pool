@@ -5,6 +5,10 @@ runbook is [`docs/DEPLOY-TESTNET5.md`](../../../docs/DEPLOY-TESTNET5.md).
 
 - `host-example.nix` - the example host wired into the flake's
   `nixosConfigurations.spc-testnet5-host`; edit the "EDIT ME" block.
+- `local-vm.nix` - local-only, disposable VM overlay used by
+  `nixosConfigurations.spc-testnet5-local-vm` alongside the unchanged
+  production host and `qemu-vm.nix`; adds loopback-only forwards and a
+  documented throwaway root password. Never deploy it.
 - `pool.toml.example` - the operator-provisioned spc-pool config
   (install as `/etc/spc/pool.toml`; holds secrets, never in the store).
 - `spc-testnet5-keygen.py` - offline, stdlib-only generator for every
